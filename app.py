@@ -3,8 +3,8 @@ import pandas as pd
 import joblib
 
 # Load the dumped model and country list
-model = joblib.load(r"C:\Users\admin\Desktop\ML\ML_models_deployment\relationship_predictor\relationship_predictor.pkl")
-top_countries = joblib.load(r"C:\Users\admin\Desktop\ML\ML_models_deployment\relationship_predictor\top_countries.pkl")
+model = joblib.load("relationship_predictor.pkl")
+top_countries = joblib.load("top_countries.pkl")
 
 st.title("Social Media Relationship Predictor")
 st.write("Enter details to predict relationship status based on social media habits.")
@@ -44,4 +44,5 @@ if st.button("Predict Status"):
     # Predict
     prediction = model.predict(input_df)[0]
     
+
     st.header(f"The predicted status is: {prediction}")
